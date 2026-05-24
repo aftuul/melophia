@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Melophia — Your Trusted Digital Store ♡</title>
+  <meta name="description"
+    content="Melophia — your little premium apps corner. Fast response, trusted seller, warranty included, handled with love ♡" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            nunito: ['Nunito', 'sans-serif'],
+            quicksand: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            pink: {
+              50: '#fff0f6',
+              100: '#ffe4f0',
+              200: '#ffc9e0',
+              300: '#ff9ec5',
+              400: '#ff6fa8',
+              500: '#ff3d8a',
+              600: '#f01b6c',
+              700: '#cc0d57',
+              800: '#a80e4a',
+              900: '#8c1042',
+            },
+            peach: '#ffcba4',
+            blush: '#ffaec0',
+            lilac: '#e8d5f5',
+            babyblue: '#bde3ff',
+            cream: '#fff9f0',
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'float-slow': 'float 5s ease-in-out infinite',
+            'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+            'slide-up': 'slideUp 0.6s ease-out forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.7' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fff5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Polkadot background */
+    .polkadot-bg {
+      background-image:
+        radial-gradient(circle, #ffb6d980 1.5px, transparent 1.5px),
+        radial-gradient(circle, #bde3ff60 1.5px, transparent 1.5px);
+      background-size: 28px 28px, 56px 56px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Glassmorphism card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 182, 217, 0.4);
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #ff6fa8, #ff9ec5, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Buttons */
+    .btn-pink {
+      background: linear-gradient(135deg, #ff6fa8, #ff9ec5);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 111, 168, 0.3);
+    }
+
+    .btn-pink:hover {
+      background: linear-gradient(135deg, #ff3d8a, #ff6fa8);
+      box-shadow: 0 8px 25px rgba(255, 111, 168, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-pink:active {
+      transform: translateY(0px) scale(0.97);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #ff9ec5;
+      color: #ff6fa8;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: linear-gradient(135deg, #ff6fa8, #ff9ec5);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 8px 25px rgba(255, 111, 168, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline:active {
+      transform: translateY(0px) scale(0.97);
+    }
+
+    /* Category pills */
+    .category-pill {
+      border: 2px solid #ffb6d9;
+      color: #ff6fa8;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .category-pill:hover,
+    .category-pill.active {
+      background: linear-gradient(135deg, #ff6fa8, #ffb6d9);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(255, 111, 168, 0.3);
+    }
+
+    /* Search bar */
+    .search-bar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 2px solid #ffcce0;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar:focus-within {
+      border-color: #ff9ec5;
+      box-shadow: 0 0 0 4px rgba(255, 158, 197, 0.15);
+    }
+
+    /* Profile card */
+    .profile-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 248, 0.9));
+      border: 2px solid rgba(255, 182, 217, 0.5);
+      box-shadow: 0 8px 32px rgba(255, 111, 168, 0.15), 0 2px 8px rgba(255, 182, 217, 0.2);
+    }
+
+    /* Avatar ring */
+    .avatar-ring {
+      background: linear-gradient(135deg, #ff6fa8, #60c8ff);
+      padding: 3px;
+      border-radius: 50%;
+    }
+
+    /* Bow decoration */
+    .bow-deco {
+      display: inline-block;
+      font-size: 1.1em;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Floating decorations */
+    .deco-float {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.6;
+      font-size: 1.4rem;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product card */
+    .product-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(255, 182, 217, 0.35);
+      transition: all 0.35s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(255, 111, 168, 0.2);
+      border-color: #ff9ec5;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #fff5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #ffb6d9;
+      border-radius: 99px;
+    }
+
+    /* Header glass */
+    .header-glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1.5px solid rgba(255, 182, 217, 0.3);
+    }
+
+    /* Banner gradient */
+    .hero-banner {
+      background: linear-gradient(135deg, #ffe4f0 0%, #f5d0fe 40%, #bae6fd 100%);
+    }
+
+    .tag-badge {
+      background: linear-gradient(135deg, #ff9ec5, #c084fc);
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+
+<body class="polkadot-bg font-quicksand">
+
+  <!-- Floating decorations -->
+  <div class="deco-float" style="top:10%;left:4%;animation-delay:0s;">🎀</div>
+  <div class="deco-float" style="top:25%;right:5%;animation-delay:1s;">✨</div>
+  <div class="deco-float" style="top:55%;left:3%;animation-delay:2s;">🌸</div>
+  <div class="deco-float" style="top:70%;right:4%;animation-delay:0.5s;">💕</div>
+  <div class="deco-float" style="top:85%;left:6%;animation-delay:1.5s;">⭐</div>
+  <div class="deco-float" style="top:40%;right:3%;animation-delay:3s;">🎵</div>
+
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="px-4 pt-8 pb-6 relative overflow-hidden">
+    <div class="max-w-lg mx-auto text-center">
+      <div
+        class="inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm px-4 py-1.5 rounded-full border border-pink-200 mb-4 animate-fade-in">
+        <span>🌸</span>
+        <span class="text-xs font-700 text-pink-500">Premium Digital Store</span>
+        <span>🌸</span>
+      </div>
+      <h1 class="font-nunito font-900 text-3xl sm:text-4xl gradient-text leading-tight mb-2 animate-slide-up">
+        Welcome to Melophia ♡
+      </h1>
+      <p class="text-sm text-pink-400 font-600 animate-fade-in" style="animation-delay:0.3s;">
+        your little premium apps corner 🎀
+      </p>
+    </div>
+    <!-- Decorative circles -->
+    <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-pink-200/40 rounded-full blur-2xl"></div>
+    <div class="absolute -top-8 -right-8 w-28 h-28 bg-purple-200/40 rounded-full blur-2xl"></div>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="max-w-lg mx-auto px-4 py-6 space-y-6">
+
+    <!-- Profile Card -->
+    <div class="profile-card glass-card rounded-3xl p-6 reveal text-center relative overflow-hidden">
+      <!-- bg deco -->
+      <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-pink-100/60 to-transparent rounded-bl-3xl">
+      </div>
+      <div
+        class="absolute bottom-0 left-0 w-20 h-20 bg-gradient-to-tr from-purple-100/40 to-transparent rounded-tr-3xl">
+      </div>
+
+      <!-- Avatar -->
+      <div class="flex justify-center mb-4">
+        <div class="avatar-ring animate-float-slow">
+          <img src="avaphi.png" alt="Melophia Avatar" class="w-24 h-24 rounded-full object-cover bg-pink-100"
+            onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=melophia&backgroundColor=ffb6d9'" />
+        </div>
+      </div>
+
+      <!-- Name + badges -->
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <span class="bow-deco">🎀</span>
+        <h2 class="font-nunito font-900 text-2xl gradient-text">Melophia</h2>
+        <span class="bow-deco" style="animation-delay:1s;">🎀</span>
+      </div>
+      <div class="flex justify-center gap-2 mb-3">
+        <span class="tag-badge">✓ Trusted</span>
+        <span class="tag-badge">⚡ Fast Response</span>
+        <span class="tag-badge">🛡️ Warranty</span>
+      </div>
+      <p class="text-sm text-gray-500 leading-relaxed max-w-xs mx-auto">
+        ୨୧ ♡ 𝒄𝒖𝒕𝒆 market ! 𐙚 + 🧸 % —<br />
+        % 사랑스러운 services ( & . ) 🍓 trusted 𖹭<br />
+        🏅🎀 five stars rated! 환영해요 ˶ᵔ ᵕ ᵔ˶
+      </p>
+
+      <!-- Stats -->
+      <div class="flex justify-center gap-6 mt-4 pt-4 border-t border-pink-100">
+        <div class="text-center">
+          <div class="font-nunito font-800 text-lg gradient-text">500+</div>
+          <div class="text-xs text-gray-400">Happy Buyers</div>
+        </div>
+        <div class="text-center">
+          <div class="font-nunito font-800 text-lg gradient-text">100%</div>
+          <div class="text-xs text-gray-400">Trusted</div>
+        </div>
+        <div class="text-center">
+          <div class="font-nunito font-800 text-lg gradient-text">24h</div>
+          <div class="text-xs text-gray-400">Fast Respon</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== APP DROPDOWN SECTION ===== -->
+    <div class="reveal" id="apps-section">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-lg">💎</span>
+        <h2 class="font-nunito font-800 text-base gradient-text">Pilih Aplikasi</h2>
+        <span class="text-xs text-pink-300 ml-auto">tap untuk lihat harga ✨</span>
+      </div>
+
+      <div class="space-y-3" id="app-list">
+
+        <!-- Netflix -->
+        <div class="app-card glass-card rounded-2xl overflow-hidden reveal" id="app-netflix">
+          <button class="app-toggle w-full flex items-center gap-4 p-4" onclick="toggleApp('netflix')">
+            <div
+              class="w-11 h-11 rounded-xl flex items-center justify-center bg-white shadow-sm shrink-0 border border-gray-100">
+              <img src="https://cdn.simpleicons.org/netflix/E50914" alt="Netflix" class="w-7 h-7 object-contain" />
+            </div>
+            <div class="flex-1 text-left">
+              <div class="font-nunito font-800 text-sm text-gray-700">Netflix</div>
+              <div class="text-xs text-gray-400">Streaming premium HD/4K</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="tag-badge">HOT</span>
+              <svg id="arrow-netflix" class="w-4 h-4 text-pink-400 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          <div id="panel-netflix" class="app-panel hidden px-4 pb-4">
+            <div class="bg-pink-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-pink-500 mb-2 flex items-center gap-1">💰 Pricelist</p>
+              <p class="text-xs font-semibold text-black mb-2 flex items-center gap-1"> ෆ SHARING ෆ </p>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Hari</span><span
+                    class="font-bold gradient-text">Rp 3.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">3 Hari</span><span
+                    class="font-bold gradient-text">Rp 7.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">7 Hari</span><span
+                    class="font-bold gradient-text">Rp 15.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Bulan</span><span
+                    class="font-bold gradient-text">Rp 30.000</span></div>
+                <p class="text-xs font-semibold text-black mb-2 flex items-center gap-1"> ෆ SEMI PRIVATE ෆ (Bisa login 2
+                  device)
+                </p>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">7 Hari</span><span
+                    class="font-bold gradient-text">Rp 20.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Bulan</span><span
+                    class="font-bold gradient-text">Rp 40.000</span></div>
+                <p class="text-xs font-semibold text-black mb-2 flex items-center gap-1"> ෆ PRIVATE ෆ (Bisa request nama
+                  profil
+                  dan pin)</p>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Bulan</span><span
+                    class="font-bold gradient-text">Rp 60.000</span></div>
+
+              </div>
+            </div>
+            <div class="bg-purple-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-purple-500 mb-2 flex items-center gap-1">📋 Syarat & Ketentuan</p>
+              <ul class="space-y-1 text-xs text-gray-500">
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Sebelum melakukan pembayaran,
+                  harap konfirmasi terlebih dahulu kepada seller dan tanyakan hal yang belum dipahami</li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Payment dan pengisian form order
+                  dilakukan di awal
+                </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Proses pengerjaan estimasi 1–30
+                  menit. Jika lebih lama berarti sedang antre (maksimal 24 jam)</li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Durasi mulai dihitung setelah
+                  akun diberikan </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Paket sharing lebih berisiko
+                  terkena limit dibanding paket private </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Durasi 25–30 hari dihitung
+                  sebagai 1 bulan </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Proses garansi maksimal 1 hari.
+                  Jika lebih lama, durasi akan ditambahkan sebagai kompensasi </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Wajib mengirim bukti login
+                  maksimal 1 jam setelah akun diberikan. Jika tidak, garansi hangus </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Paket sharing maksimal digunakan
+                  di 1 device, sedangkan private maksimal 3 device </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Dilarang mengubah atau
+                  mengotak-atik data akun seperti: Foto Profil, Nama Profil, PIN, atau hal lain yang dapat mengganggu
+                  sistem Netflix </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Garansi/refund tidak berlaku
+                  apabila melanggar syarat & ketentuan </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Membeli = dianggap sudah paham
+                  dan setuju dengan seluruh syarat & ketentuan yang berlaku </li>
+              </ul>
+            </div>
+            <button onclick="openOrder('Netflix')"
+              class="btn-pink w-full py-2.5 rounded-xl text-white text-xs font-700">💬 Order Sekarang</button>
+          </div>
+        </div>
+
+        <!-- Disney+ -->
+        <div class="app-card glass-card rounded-2xl overflow-hidden reveal" id="app-disney">
+          <button class="app-toggle w-full flex items-center gap-4 p-4" onclick="toggleApp('disney')">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm shrink-0"
+              style="background:linear-gradient(135deg,#ffffff,#ffffff);">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg" alt="Disney+"
+                class="w-8 h-8 object-contain" />
+            </div>
+            <div class="flex-1 text-left">
+              <div class="font-nunito font-800 text-sm text-gray-700">Disney+ Hotstar</div>
+              <div class="text-xs text-gray-400">Film, series & anime Disney</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="tag-badge">NEW</span>
+              <svg id="arrow-disney" class="w-4 h-4 text-pink-400 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          <div id="panel-disney" class="app-panel hidden px-4 pb-4">
+            <div class="bg-pink-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-pink-500 mb-2 flex items-center gap-1">💰 Pricelist</p>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Hari</span><span
+                    class="font-bold gradient-text">Rp 5.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">3 Hari</span><span
+                    class="font-bold gradient-text">Rp 10.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">5 Hari</span><span
+                    class="font-bold gradient-text">Rp 15.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">7 Hari</span><span
+                    class="font-bold gradient-text">Rp 16.000</span></div>
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Bulan</span><span
+                    class="font-bold gradient-text">Rp 32.000</span></div>
+              </div>
+            </div>
+            <div class="bg-purple-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-purple-500 mb-2 flex items-center gap-1">📋 Syarat & Ketentuan</p>
+              <ul class="space-y-1 text-xs text-gray-500">
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Dilarang mengotak-atik profil dan
+                  pin. Jika melanggar akan dikenakan denda 100k
+                </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Jangan login tanpa janjian agar
+                  kode OTP tidak expired. WAJIB memberi tahu apabila mau login</li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Dilarang login, logout, dan
+                  pindah device seenaknya. SPAM CHAT & CALL MINTA LOGIN TANPA JANJIAN DULU = BLOCK
+                </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Dilarang menekan menu "logout all
+                  devices"</li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> 25-30 hari terhitung 1 bulan</li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Tidak mengirim bukti login dalam
+                  1 jam = tidak dapat klaim garansi termasuk re-OTP</li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Garansi/refund tidak akan
+                  diberikan jika melanggar snk yang sudah dijelaskan</li>
+              </ul>
+            </div>
+            <button onclick="openOrder('Disney+ Hotstar')"
+              class="btn-pink w-full py-2.5 rounded-xl text-white text-xs font-700">💬 Order Sekarang</button>
+          </div>
+        </div>
+
+        <!-- Canva -->
+        <div class="app-card glass-card rounded-2xl overflow-hidden reveal" id="app-canva">
+          <button class="app-toggle w-full flex items-center gap-4 p-4" onclick="toggleApp('canva')">
+            <div
+              class="w-11 h-11 rounded-xl flex items-center justify-center bg-white shadow-sm shrink-0 border border-gray-100">
+              <img src="canva.png" alt="Canva" class="w-7 h-7 object-contain" />
+            </div>
+            <div class="flex-1 text-left">
+              <div class="font-nunito font-800 text-sm text-gray-700">Canva Pro</div>
+              <div class="text-xs text-gray-400">Design grafis premium</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="tag-badge">POP</span>
+              <svg id="arrow-canva" class="w-4 h-4 text-pink-400 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          <div id="panel-canva" class="app-panel hidden px-4 pb-4">
+            <div class="bg-pink-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-bold text-pink-500 mb-2 flex items-center gap-1">
+                💰 Pricelist
+              </p>
+
+              <p class="text-xs font-semibold text-black mb-2 flex items-center gap-1">
+                ෆ HARIAN ෆ
+              </p>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">1 Hari</span>
+                  <span class="font-bold gradient-text">Rp 2.000</span>
+                </div>
+
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">3 Hari</span>
+                  <span class="font-bold gradient-text">Rp 3.000</span>
+                </div>
+
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">7 Hari</span>
+                  <span class="font-bold gradient-text">Rp 4.000</span>
+                </div>
+
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">14 Hari</span>
+                  <span class="font-bold gradient-text">Rp 5.000</span>
+                </div>
+
+                <p class="text-xs font-semibold text-black mt-4 mb-2 flex items-center gap-1">
+                  ෆ BULANAN ෆ
+                </p>
+
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">1 Bulan</span>
+                  <span class="font-bold gradient-text">Rp 6.000</span>
+                </div>
+
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">3 Bulan</span>
+                  <span class="font-bold gradient-text">Rp 10.000</span>
+                </div>
+
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">6 Bulan</span>
+                  <span class="font-bold gradient-text">Rp 15.000</span>
+                </div>
+
+                <div class="flex justify-between text-xs">
+                  <span class="text-gray-600">1 Tahun (Garansi 6 Bulan)</span>
+                  <span class="font-bold gradient-text">Rp 25.000</span>
+                </div>
+                <p class="text-[10px] text-pink-400 italic mt-1">
+                  ✿ Designer +2k, full garansi all durasi kecuali 1 tahun
+                </p>
+              </div>
+            </div>
+            <div class="bg-purple-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-purple-500 mb-2 flex items-center gap-1">📋 Syarat & Ketentuan</p>
+              <ul class="space-y-1 text-xs text-gray-500">
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Pakai email sendiri, via invite.
+                  Buyer tidak perlu memberikan password email</li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Tidak mengirim bukti dalam 1 jam
+                  = garansi hangus
+                </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> PERHATIANN..!! setelah durasi
+                  selesai akan langsung diremove dari tim. jadi harap backup project kalian. setelah diremove dan
+                  project tidak ada, bukan tanggung jawab kami. kesadaran ada di diri kalian masing-masing.
+                </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Untuk menghindari poin nomor 3,
+                  kami akan chat kalian h-1 sebelum durasi berakhir apakah mau perpanjang atau tidak. jika tidak ada
+                  balasan dalam 12 jam, akan kami remove tanpa konfirmasi lagi</li>
+              </ul>
+            </div>
+            <button onclick="openOrder('Canva Pro')"
+              class="btn-pink w-full py-2.5 rounded-xl text-white text-xs font-700">💬 Order Sekarang</button>
+          </div>
+        </div>
+
+        <!-- YouTube -->
+        <div class="app-card glass-card rounded-2xl overflow-hidden reveal" id="app-youtube">
+          <button class="app-toggle w-full flex items-center gap-4 p-4" onclick="toggleApp('youtube')">
+            <div
+              class="w-11 h-11 rounded-xl flex items-center justify-center bg-white shadow-sm shrink-0 border border-gray-100">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg"
+                alt="YouTube" class="w-7 h-7 object-contain" />
+            </div>
+            <div class="flex-1 text-left">
+              <div class="font-nunito font-800 text-sm text-gray-700">YouTube Premium</div>
+              <div class="text-xs text-gray-400">Tanpa iklan + YouTube Music</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg id="arrow-youtube" class="w-4 h-4 text-pink-400 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          <div id="panel-youtube" class="app-panel hidden px-4 pb-4">
+            <div class="bg-pink-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-pink-500 mb-2 flex items-center gap-1">💰 Pricelist</p>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Bulan</span><span
+                    class="font-700 font-bold gradient-text">Rp 10.000</span></div>
+                <p class="text-[10px] text-pink-400 italic mt-1">
+                  ✿ Email dari seller +2k
+                </p>
+              </div>
+            </div>
+            <div class="bg-purple-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-purple-500 mb-2 flex items-center gap-1">📋 Syarat & Ketentuan</p>
+              <ul class="space-y-1 text-xs text-gray-500">
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Youtube Premium sudah include
+                  Youtube Music Premium
+                </li>
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Akun harus fresh atau belum
+                  pernah masuk family lain, maks pernah 1 kali
+                </li>
+              </ul>
+            </div>
+            <button onclick="openOrder('YouTube Premium')"
+              class="btn-pink w-full py-2.5 rounded-xl text-white text-xs font-700">💬 Order Sekarang</button>
+          </div>
+        </div>
+
+        <!-- Spotify -->
+        <div class="app-card glass-card rounded-2xl overflow-hidden reveal" id="app-spotify">
+          <button class="app-toggle w-full flex items-center gap-4 p-4" onclick="toggleApp('spotify')">
+            <div
+              class="w-11 h-11 rounded-xl flex items-center justify-center bg-white shadow-sm shrink-0 border border-gray-100">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Spotify_icon.svg" alt="Spotify"
+                class="w-7 h-7 object-contain" />
+            </div>
+            <div class="flex-1 text-left">
+              <div class="font-nunito font-800 text-sm text-gray-700">Spotify Premium</div>
+              <div class="text-xs text-gray-400">Musik tanpa batas & offline</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="tag-badge">BEST</span>
+              <svg id="arrow-spotify" class="w-4 h-4 text-pink-400 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          <div id="panel-spotify" class="app-panel hidden px-4 pb-4">
+            <div class="bg-pink-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-pink-500 mb-2 flex items-center gap-1">💰 Pricelist</p>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-gray-600">2 Bulan</span><span
+                    class="font-700 font-bold gradient-text">Rp 40.000</span></div>
+              </div>
+            </div>
+            <div class="bg-purple-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-purple-500 mb-2 flex items-center gap-1">📋 Syarat & Ketentuan</p>
+              <ul class="space-y-1 text-xs text-gray-500">
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Akun dari seller tapi playlist
+                  bisa dipindah</li>
+            </div>
+            <button onclick="openOrder('Spotify Premium')"
+              class="btn-pink w-full py-2.5 rounded-xl text-white text-xs font-700">💬 Order Sekarang</button>
+          </div>
+        </div>
+
+        <!-- CapCut -->
+        <div class="app-card glass-card rounded-2xl overflow-hidden reveal" id="app-capcut">
+          <button class="app-toggle w-full flex items-center gap-4 p-4" onclick="toggleApp('capcut')">
+            <div
+              class="w-11 h-11 rounded-xl flex items-center justify-center bg-white shadow-sm shrink-0 border border-gray-100">
+              <img src="capcut.png" alt="CapCut" class="w-7 h-7 object-contain" />
+            </div>
+            <div class="flex-1 text-left">
+              <div class="font-nunito font-800 text-sm text-gray-700">CapCut Pro</div>
+              <div class="text-xs text-gray-400">Video editing tanpa watermark</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="tag-badge">PRO</span>
+              <svg id="arrow-capcut" class="w-4 h-4 text-pink-400 transition-transform duration-300" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </button>
+          <div id="panel-capcut" class="app-panel hidden px-4 pb-4">
+            <div class="bg-pink-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-pink-500 mb-2 flex items-center gap-1">💰 Pricelist</p>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs"><span class="text-gray-600">1 Bulan</span><span
+                    class="font-700 font-bold gradient-text">Rp 25.000</span></div>
+              </div>
+            </div>
+            <div class="bg-purple-50/80 rounded-2xl p-3 mb-3">
+              <p class="text-xs font-700 text-purple-500 mb-2 flex items-center gap-1">📋 Syarat & Ketentuan</p>
+              <ul class="space-y-1 text-xs text-gray-500">
+                <li class="flex gap-1.5"><span class="text-pink-400 shrink-0">♡</span> Akun dari seller</li>
+              </ul>
+            </div>
+            <button onclick="openOrder('CapCut Pro')"
+              class="btn-pink w-full py-2.5 rounded-xl text-white text-xs font-700">💬 Order Sekarang</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-lg"></span>
+        <h2 class="font-nunito font-600 text-xs text-black">Aplikasi lain bisa ditanyakan terlebih dahulu</h2>
+      </div>
+
+      <!-- ===== CONTACT MENU ===== -->
+      <div class="reveal">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-lg">🌸</span>
+          <h2 class="font-nunito font-800 text-base gradient-text">Hubungi Kami</h2>
+        </div>
+        <div class="space-y-3">
+          <a href="http://wa.me/6281213568623" id="btn-whatsapp" target="_blank"
+            class="btn-outline flex items-center gap-4 w-full px-5 py-4 rounded-2xl font-700 text-sm no-underline">
+            <div class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-xl">
+              <img src="whatsapp.png" alt="CapCut" class="w-7 h-7 object-contain">
+            </div>
+            <div class="flex-1 text-left">
+              <div class="text-sm font-800">WhatsApp</div>
+              <div class="text-xs opacity-80">Chat langsung dengan admin ♡</div>
+            </div>
+            <span class="text-xs opacity-70">→</span>
+          </a>
+          <a href="https://x.com/melophiaa" id="btn-twitter" target="_blank"
+            class="btn-outline flex items-center gap-4 w-full px-5 py-4 rounded-2xl font-700 text-sm no-underline">
+            <div class="w-9 h-9 bg-pink-50 rounded-xl flex items-center justify-center text-xl">
+              <img src="x.png" alt="CapCut" class="w-7 h-7 object-contain">
+            </div>
+            <div class="flex-1 text-left">
+              <div class="text-sm font-800">X (Twitter)</div>
+              <div class="text-xs text-gray-400">Follow untuk update terbaru ✨</div>
+            </div>
+            <span class="text-xs text-pink-300">→</span>
+            <a href="https://padlet.com/wsastoreofficial/testimonial-wsa-melophia-qojp4u4ycn8n56cy" id="btn-padlet"
+              target="_blank"
+              class="btn-outline flex items-center gap-4 w-full px-5 py-4 rounded-2xl font-700 text-sm no-underline">
+              <div class="w-9 h-9 bg-pink-50 rounded-xl flex items-center justify-center text-xl">💬</div>
+              <div class="flex-1 text-left">
+                <div class="text-sm font-800">Testimoni</div>
+                <div class="text-xs text-gray-400">Testimoni dari customer ♡</div>
+              </div>
+              <span class="text-xs text-pink-300">→</span>
+            </a>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loyalty Card Section -->
+    <div class="reveal glass-card rounded-3xl p-5 relative overflow-hidden" id="loyalty">
+      <div class="absolute -top-4 -right-4 w-20 h-20 bg-purple-200/30 rounded-full"></div>
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-2xl">🎁</span>
+        <div>
+          <h3 class="font-nunito font-800 text-base gradient-text">Loyalty Card ♡</h3>
+          <p class="text-xs text-gray-400">Kumpulkan poin, dapatkan reward!</p>
+        </div>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <div class="flex-1 min-w-[120px] bg-pink-50 rounded-2xl p-3 text-center border border-pink-100">
+          <div class="text-2xl mb-1">🌸</div>
+          <div class="text-xs font-700 text-pink-500">3x Beli</div>
+          <div class="text-xs text-gray-400">= Diskon 10%</div>
+        </div>
+        <div class="flex-1 min-w-[120px] bg-purple-50 rounded-2xl p-3 text-center border border-purple-100">
+          <div class="text-2xl mb-1">💜</div>
+          <div class="text-xs font-700 text-purple-500">5x Beli</div>
+          <div class="text-xs text-gray-400">= Free 1 Apps</div>
+        </div>
+        <div class="flex-1 min-w-[120px] bg-blue-50 rounded-2xl p-3 text-center border border-blue-100">
+          <div class="text-2xl mb-1">⭐</div>
+          <div class="text-xs font-700 text-blue-500">10x Beli</div>
+          <div class="text-xs text-gray-400">= VIP Member</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-xs text-pink-300 reveal">
+      <div class="text-2xl mb-2">🎀</div>
+      <p class="font-700">Melophia © 2025</p>
+      <p class="mt-1">made with love ♡ for you</p>
+    </footer>
+
+  </main><!-- end main -->
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div id="product-modal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0"
+    style="display:none!important;">
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="closeProduct()"></div>
+    <div class="relative w-full max-w-sm glass-card rounded-3xl p-6 shadow-2xl text-center">
+      <div id="product-emoji" class="text-5xl mb-3">💎</div>
+      <h3 id="product-name" class="font-nunito font-800 text-xl gradient-text mb-2"></h3>
+      <p class="text-sm text-gray-500 mb-4">Mau order produk ini?<br />Hubungi kami via WA atau Telegram ya! ♡</p>
+      <div class="grid grid-cols-2 gap-3">
+        <a href="http://wa.me/6281213568623" target="_blank"
+          class="btn-pink py-3 rounded-2xl text-white font-700 text-sm flex items-center justify-center gap-2">
+          <span>💬</span> WhatsApp
+        </a>
+        <a href="https://t.me/melophia" target="_blank"
+          class="btn-outline py-3 rounded-2xl font-700 text-sm flex items-center justify-center gap-2">
+          <span>✈️</span> Telegram
+        </a>
+      </div>
+      <button onclick="closeProduct()" class="mt-3 text-xs text-pink-300 hover:text-pink-500">Tutup ✕</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== SCROLL REVEAL =====
+    function initReveal() {
+      const revealEls = document.querySelectorAll('.reveal:not(.visible)');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 80);
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => obs.observe(el));
+    }
+    initReveal();
+
+    // ===== APP ACCORDION TOGGLE =====
+    function toggleApp(id) {
+      const panel = document.getElementById('panel-' + id);
+      const arrow = document.getElementById('arrow-' + id);
+      const isOpen = !panel.classList.contains('hidden');
+
+      // Close all panels first
+      document.querySelectorAll('.app-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('[id^="arrow-"]').forEach(a => a.style.transform = '');
+
+      if (!isOpen) {
+        panel.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+        // re-trigger reveal for newly shown elements
+        setTimeout(initReveal, 50);
+      }
+    }
+
+    // ===== ORDER MODAL =====
+    function openOrder(name) {
+      document.getElementById('order-name').textContent = name;
+      const m = document.getElementById('order-modal');
+      m.style.removeProperty('display');
+      m.style.display = 'flex';
+    }
+    function closeOrder() {
+      document.getElementById('order-modal').style.cssText = 'display:none!important';
+    }
+
+    // ===== REFUND MODAL =====
+    function openRefund() {
+      const m = document.getElementById('refund-modal');
+      m.style.removeProperty('display');
+      m.style.display = 'flex';
+    }
+    function closeRefund() {
+      document.getElementById('refund-modal').style.cssText = 'display:none!important';
+    }
+    function calcRefund() {
+      const price = parseFloat(document.getElementById('refund-price').value) || 0;
+      const total = parseFloat(document.getElementById('refund-total').value) || 1;
+      const used = parseFloat(document.getElementById('refund-used').value) || 0;
+      const remaining = Math.max(0, total - used);
+      const refund = (price / total) * remaining * 0.8;
+      document.getElementById('refund-amount').textContent =
+        'Rp ' + Math.floor(refund).toLocaleString('id-ID');
+      document.getElementById('refund-result').classList.remove('hidden');
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+
+  <!-- ===== ORDER MODAL ===== -->
+  <div id="order-modal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0"
+    style="display:none!important;">
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="closeOrder()"></div>
+    <div class="relative w-full max-w-sm glass-card rounded-3xl p-6 shadow-2xl text-center">
+      <div class="text-4xl mb-2">💎</div>
+      <h3 class="font-nunito font-800 text-lg gradient-text mb-1" id="order-name"></h3>
+      <p class="text-sm text-gray-500 mb-5">Mau order? Hubungi kami via<br />WA atau Twitter ya bestie ♡</p>
+      <div class="space-y-2">
+        <a href="http://wa.me/6281213568623" target="_blank"
+          class="btn-pink py-3 rounded-2xl text-white font-700 text-sm flex items-center justify-center gap-2 w-full no-underline">
+          <span>💬</span> Chat WhatsApp
+        </a>
+        <a href="https://x.com/melophiaa" target="_blank"
+          class="btn-outline py-3 rounded-2xl font-700 text-sm flex items-center justify-center gap-2 w-full no-underline">
+          <span>🐦</span> DM Twitter / X
+        </a>
+      </div>
+      <button onclick="closeOrder()" class="mt-4 text-xs text-pink-300 hover:text-pink-500">Tutup ✕</button>
+    </div>
+  </div>
+
+  <!-- ===== REFUND MODAL ===== -->
+  <div id="refund-modal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center px-4 pb-4 sm:pb-0"
+    style="display:none!important;">
+    <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" onclick="closeRefund()"></div>
+    <div class="relative w-full max-w-sm glass-card rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🧮</span>
+          <h3 class="font-nunito font-800 text-base gradient-text">Kalkulator Refund</h3>
+        </div>
+        <button onclick="closeRefund()" class="text-pink-300 hover:text-pink-500 text-xl">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs text-gray-500 font-600 mb-1 block">Harga Produk (Rp)</label>
+          <input id="refund-price" type="number" placeholder="contoh: 15000"
+            class="w-full search-bar rounded-xl px-4 py-2.5 text-sm outline-none text-gray-700" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-500 font-600 mb-1 block">Durasi Berlangganan (hari)</label>
+          <input id="refund-total" type="number" placeholder="contoh: 30"
+            class="w-full search-bar rounded-xl px-4 py-2.5 text-sm outline-none text-gray-700" />
+        </div>
+        <div>
+          <label class="text-xs text-gray-500 font-600 mb-1 block">Hari yang Sudah Digunakan</label>
+          <input id="refund-used" type="number" placeholder="contoh: 10"
+            class="w-full search-bar rounded-xl px-4 py-2.5 text-sm outline-none text-gray-700" />
+        </div>
+        <button onclick="calcRefund()" class="btn-pink w-full py-3 rounded-2xl text-white font-700 text-sm">
+          Hitung Refund ✨
+        </button>
+        <div id="refund-result" class="hidden text-center py-3 bg-pink-50 rounded-2xl border border-pink-100">
+          <div class="text-xs text-gray-400 mb-1">Estimasi Refund Kamu</div>
+          <div id="refund-amount" class="font-nunito font-800 text-xl gradient-text"></div>
+          <div class="text-xs text-gray-400 mt-1">*sesuai kebijakan seller ya ♡</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
